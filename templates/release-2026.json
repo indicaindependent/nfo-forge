@@ -41,13 +41,13 @@
     ],
     [
       "Protection",
-      "None. Nothing to crack. Fork it"
+      "None. Open source. Fork it"
     ]
   ],
   "sections": [
     {
       "heading": "What it is",
-      "body": "A maker and a viewer for scene-style .nfo files. You fill in a form, the page lays out a proper boxed release file with a block-letter logo, and you download real CP437 bytes with a SAUCE record on the end, exactly the way the old release files were built. Drop any existing .nfo onto the page and it reads it back, SAUCE and all."
+      "body": "A maker and a viewer for classic .nfo files. You fill in a form, the page lays out a clean boxed release file with a block-letter logo, and you download real CP437 bytes with a SAUCE record on the end, exactly the way the old release files were built. Drop any existing .nfo onto the page and it reads it back, SAUCE and all."
     },
     {
       "heading": "Why we built it",
@@ -83,10 +83,10 @@
       ]
     }
   ],
-  "greets": [
-    "everyone who ever signed a release file",
+  "thanks": [
+    "everyone who ever signed their own release",
     "the ANSI and ASCII artists",
-    "the people keeping scene.org alive",
+    "the people keeping text art alive",
     "the author of SAUCE, whose 1994 spec still holds"
   ],
   "footer": "NFO Forge 1.0.0  ::  Indica Independent Media  ::  MIT",

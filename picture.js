@@ -10,7 +10,7 @@
   "use strict";
 
   var MODES = [
-    { id: "paint",  label: "Painted symbols (! @ # % & * ( ))", note: "Keyboard symbols only, the classic hand-painted scene look" },
+    { id: "paint",  label: "Painted symbols (! @ # % & * ( ))", note: "Keyboard symbols only, the classic hand-painted text-art look" },
     { id: "shade",  label: "Shade blocks",                       note: "Four-level shading, solid and readable" },
     { id: "half",   label: "Half blocks",                        note: "Doubles vertical detail, best with colour" },
     { id: "ramp",   label: "Character ramp",                     note: "Light to dark ASCII, plain and portable" },

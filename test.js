@@ -19,7 +19,7 @@ ok("lossy chars reported", lossy.lossy.length === 2 && lossy.bytes.length === 6 
 // 3. every rendered line is exactly W wide across widths and borders
 let widthBad = 0;
 for (const w of [40, 60, 79, 80, 100, 120]) for (const border of ["double", "single", "block", "ascii", "none"]) for (const shade of ["none", "light", "full"]) {
-  const r = NFO.render({ width: w, border, shade, logo: "NFO", title: "T", tagline: "tag", fields: [["Release", "x ".repeat(80)], ["Group", "G"]], sections: [{ heading: "Notes", body: "word ".repeat(200) }], greets: ["a", "b", "c"], footer: "bye" });
+  const r = NFO.render({ width: w, border, shade, logo: "NFO", title: "T", tagline: "tag", fields: [["Release", "x ".repeat(80)], ["Group", "G"]], sections: [{ heading: "Notes", body: "word ".repeat(200) }], thanks: ["a", "b", "c"], footer: "bye" });
   if (r.lines.some(l => l.length !== w)) widthBad++;
   if (r.warnings.some(x => /wide, expected/.test(x))) widthBad++;
 }
@@ -65,16 +65,16 @@ ok("bad date becomes blanks, not garbage", NFO.readSauce(NFO.toFile(r, { date: "
 
 // 8. non-SAUCE bytes are untouched
 ok("readSauce on plain text = null", NFO.readSauce(NFO.cp437Encode("hello world".repeat(20), false).bytes) === null);
-// 9. greetings: whole items per line, nothing lost, never wider than the page
+// 9. thanks list: whole items per line, nothing lost, never wider than the page
 {
-  const items = ["everyone who ever signed a release file", "the ANSI and ASCII artists", "the people keeping scene.org alive", "a very long greeting that goes on and on ".repeat(4).trim(), "z"];
-  const g = NFO.render({ width: 79, greets: items });
-  const body = g.lines.slice(g.lines.findIndex(l => /GREETINGS/.test(l)) + 2).filter(l => !/^\u255a|^\u2560/.test(l));
+  const items = ["everyone who ever signed a release file", "the ANSI and ASCII artists", "the people keeping text art alive", "a very long thank-you that goes on and on ".repeat(4).trim(), "z"];
+  const g = NFO.render({ width: 79, thanks: items });
+  const body = g.lines.slice(g.lines.findIndex(l => /THANKS/.test(l)) + 2).filter(l => !/^\u255a|^\u2560/.test(l));
   const flat = body.map(l => l.slice(2, -2)).join(" ").replace(/\s+/g, " ").replace(/ \u00B7 /g, " ");
-  ok("greetings: every short item appears intact on one line", items.slice(0, 3).every(it => body.some(l => l.indexOf(it) >= 0)));
-  ok("greetings: long item is wrapped, none of its words lost", items[3].split(" ").every(w => flat.indexOf(w) >= 0));
-  ok("greetings: all lines still exactly 79", g.lines.every(l => l.length === 79));
-  ok("greetings: empty list adds no section", NFO.render({ greets: [] }).lines.every(l => !/GREETINGS/.test(l)));
+  ok("thanks: every short item appears intact on one line", items.slice(0, 3).every(it => body.some(l => l.indexOf(it) >= 0)));
+  ok("thanks: long item is wrapped, none of its words lost", items[3].split(" ").every(w => flat.indexOf(w) >= 0));
+  ok("thanks: all lines still exactly 79", g.lines.every(l => l.length === 79));
+  ok("thanks: empty list adds no section, and older greets forms still render", NFO.render({ thanks: [] }).lines.every(l => !/THANKS/.test(l)) && NFO.render({ greets: ["x"] }).lines.some(l => /THANKS/.test(l)));
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

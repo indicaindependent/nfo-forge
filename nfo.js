@@ -1,6 +1,6 @@
 /*!
  * NFO Forge engine. Zero dependencies. Runs in the browser and in Node.
- * Builds a classic scene-style .nfo as an array of text lines, encodes it to
+ * Builds a classic .nfo as an array of text lines, encodes it to
  * real CP437 bytes, and can append a SAUCE record.
  *
  * Licence: MIT. See LICENSE.
@@ -168,7 +168,7 @@
   // spec fields (all optional unless noted):
   //   width (60-100, default 79), border, shade, title, tagline, logo,
   //   fields: [[label, value], ...], sections: [{heading, body|lines}],
-  //   greets: [..], footer, align
+  //   thanks: [..] (older forms may say greets), footer, align
   function render(spec) {
     spec = spec || {};
     var W = Math.max(40, Math.min(120, parseInt(spec.width, 10) || 79));
@@ -229,14 +229,14 @@
       body.forEach(function (l) { row(l); });
     });
 
-    var greets = (spec.greets || []).filter(Boolean);
-    if (greets.length) {
+    var thanks = (spec.thanks || spec.greets || []).filter(Boolean);
+    if (thanks.length) {
       rule();
-      row(rep(SHADE.medium, 2) + " GREETINGS " + rep(SHADE.medium, Math.max(2, inner - 13)));
+      row(rep(SHADE.medium, 2) + " THANKS " + rep(SHADE.medium, Math.max(2, inner - 10)));
       blank();
-      // Pack whole greetings onto lines so no name is split across two lines.
+      // Pack whole names onto lines so no name is split across two lines.
       var sep = " \u00B7 ", cur = "", packed = [];
-      greets.forEach(function (g) {
+      thanks.forEach(function (g) {
         g = String(g);
         if (g.length > inner) { if (cur) { packed.push(cur); cur = ""; } wrap(g, inner).forEach(function (p) { packed.push(p); }); return; }
         if (!cur) cur = g;

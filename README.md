@@ -48,7 +48,7 @@ Everything about your release lives in one JSON file. Copy `templates/blank.json
 | `title`, `tagline`, `footer` | Centered lines |
 | `fields` | `[["Label", "value"], ...]`, wrapped and aligned |
 | `sections` | `[{"heading": "...", "body": "..."}]` or `{"heading": "...", "lines": [...]}` for hand-wrapped text |
-| `greets` | A list. Each name stays whole on its line. |
+| `thanks` | A list. Each name stays whole on its line. |
 | `sauce` | `title` (35 max), `author` (20), `group` (20), `date` as `YYYYMMDD`, `comments` (64 per line) |
 
 The official 2026 release file for this project is `templates/release-2026.json`. Open it with `?t=release-2026`.
@@ -82,15 +82,15 @@ node test-fonts.js
 node test-paint.js
 ```
 
-`test.js` runs the engine tests: the CP437 table over all 128 high bytes, exact line width across widths, borders and shades, word wrap that never loses a character, greeting packing, and the SAUCE record checked byte by byte. The others cover the picture converters, the ANSI writer (checked against an independent decoder), the lettering styles, and the symbol painter, including a regression test for a bug where a run of one tone printed as a single repeated symbol.
+`test.js` runs the engine tests: the CP437 table over all 128 high bytes, exact line width across widths, borders and shades, word wrap that never loses a character, thanks-list packing, and the SAUCE record checked byte by byte. The others cover the picture converters, the ANSI writer (checked against an independent decoder), the lettering styles, and the symbol painter, including a regression test for a bug where a run of one tone printed as a single repeated symbol.
 
 The browser layer is tested in a headless browser with `test-ui-text.py` and `test-ui-picture.py` (they need Playwright and a local server on port 8765).
 
-## A short history, and what this is not
+## Where the format comes from
 
-A release file (`.nfo`) was the text file a scene group put inside every release: a block-letter logo in the group's colours, then the name of the release, the date, who supplied it and a few lines of notes. The form is much older than any one group, and it is still used. The ACiD artpacks that gave us SAUCE in 1994 used it for art, not software.
+A release file (`.nfo`) is a plain text file that ships with a release: a block-letter logo, the name, the date, who made it and a few honest lines about what it is. The form goes back to the early 90s and never really went away. The ACiD artpacks that gave us SAUCE in 1994 used it for art as much as for software.
 
-Some of the best known groups that used the format were piracy groups. DrinkOrDie, for example, was founded in Russia in 1993 and was dismantled in December 2001 by Operation Buccaneer, according to the [US Department of Justice](https://www.justice.gov/archive/opa/pr/2007/June/07_crm_444.html). This project borrows only the look of the file: the box, the logo, the field list, the greetings. It has no connection to any scene group, contains no group's artwork, and is not for distributing anyone else's software. Use it to sign your own work.
+Vibe coding is the new release scene, and [VCC](https://github.com/indicaindependent/vcc) signs every release with one. NFO Forge copies nobody's artwork. Use it to put your own name on your own work.
 
 ## Credits
 

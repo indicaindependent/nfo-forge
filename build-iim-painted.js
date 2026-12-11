@@ -1,4 +1,4 @@
-// IIM leaf painted entirely from keyboard symbols, in the hand-painted scene style.
+// IIM leaf painted entirely from keyboard symbols, in the hand-painted text-art style.
 const P = require("./painter.js"), L = require("./paint-leaf.js"), F = require("./fonts.js"), fs = require("fs");
 const N = require("./nfo.js");
 const W = 80, IN = 76;                                       // frame is 80 wide; 76 inside after border + pad

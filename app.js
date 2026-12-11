@@ -11,7 +11,7 @@
       border: $("border").value, shade: $("shade").value,
       logo: $("logo").value, title: $("title").value, tagline: $("tagline").value, footer: $("footer").value,
       fields: [], sections: [],
-      greets: $("greets").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean),
+      thanks: $("thanks").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean),
       sauce: {
         title: $("s_title").value, author: $("s_author").value, group: $("s_group").value,
         date: $("s_date").value.replace(/-/g, ""),
@@ -29,7 +29,7 @@
 
   function toForm(s) {
     FIELDS.forEach(function (k) { if (s[k] !== undefined) $(k).value = s[k]; });
-    $("greets").value = (s.greets || []).join("\n");
+    $("thanks").value = (s.thanks || s.greets || []).join("\n");
     $("sections").value = JSON.stringify(s.sections || [], null, 2);
     var sa = s.sauce || {};
     $("s_title").value = sa.title || ""; $("s_author").value = sa.author || ""; $("s_group").value = sa.group || "";

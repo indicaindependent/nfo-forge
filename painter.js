@@ -1,6 +1,6 @@
 /*!
  * NFO Forge 2.0 symbol painter. Builds a picture from ordinary keyboard symbols, in the hand-painted
- * scene style: for each cell it picks, from all symbols whose measured ink density is close to the wanted
+ * text-art style: for each cell it picks, from all symbols whose measured ink density is close to the wanted
  * tone, one chosen by a deterministic hash of the cell position. Neighbouring cells therefore vary, which
  * gives the grainy painted texture instead of a banded ramp.
  *
@@ -15,7 +15,7 @@
   }
 })(typeof self !== "undefined" ? self : this, function (DENSITY) {
   "use strict";
-  // Sets of symbols the painter may use. "classic" is the symbols scene artists leaned on.
+  // Sets of symbols the painter may use. "classic" is the symbols text artists have always leaned on.
   var SETS = {
     classic: "`.-',:\";~^_!*\\/()|+<>?=[]{}1ilrtfjcvxzsunoaeyIYTLJCFVwkhXZS234569AUPGKbdpqmOHDQREgW8#@NMB%&$0",
     punct:   "`.-',:\";~^_!*\\/()|+<>?=[]{}%&$#@",

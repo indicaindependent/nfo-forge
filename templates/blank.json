@@ -19,7 +19,7 @@
     { "heading": "Install", "body": "1. Download.  2. Unzip.  3. Run it." },
     { "heading": "Notes", "body": "Anything else people should know before they use it." }
   ],
-  "greets": ["friend one", "friend two", "friend three"],
+  "thanks": ["friend one", "friend two", "friend three"],
   "footer": "made with NFO Forge",
   "sauce": { "title": "Your release", "author": "you", "group": "YOUR HANDLE", "date": "20260101", "comments": [] }
 }
